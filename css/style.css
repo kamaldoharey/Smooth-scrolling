@@ -1,3 +1,17 @@
+/* ==========================================================
+   style.css - styles for the smooth-scrolling demo page
+   ========================================================== */
+
+/* Smooth scrolling:
+   When the browser jumps to an anchor (e.g. <a href="#aboutus">),
+   scroll-behavior: smooth on <html> makes it glide to the target
+   instead of jumping instantly. It must be set on the root element
+   (html) because that is the element which actually scrolls the page. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page base: dark background, light text, and the font family. */
 body {
   background-color: #121212;
   color: #e0e0e0;
@@ -5,10 +19,13 @@ body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+/* Navigation bar (the <ul>):
+   sticky + top: 0 keeps it visible at the top while scrolling.
+   flex spreads the links evenly across the width. */
 ul {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 10; /* keep it above the sections when they scroll under it */
   display: flex;
   justify-content: space-around;
   gap: 1rem 2rem;
@@ -18,34 +35,49 @@ ul {
   margin: 0;
 }
 
+/* Each navigation item (the <li> around each link). */
 li {
   border-radius: 1em;
   padding: 1em;
-  background-color: #bb86fc; /* Purple accent */
-  list-style-type: none;
+  background-color: mediumseagreen; /* theme color: nav items */
+  list-style-type: none; /* remove the bullet points */
   width: 100%;
   text-align: center;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease; /* animate hover changes */
 }
 
+/* The link inside each button:
+   display: block makes the whole button area clickable, not just the text.
+   color: inherit stops the browser's default blue/purple link color.
+   text-decoration: none removes the default link underline. */
+li a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer; /* hand cursor to show it is clickable */
+}
+
+/* Hover state for nav items: darker green and a slight zoom.
+   No underline here: the underline is removed in the link rule above. */
 li:hover {
-  background-color: #a370db;
+  background-color: seagreen; /* darker shade of mediumseagreen */
   transform: scale(1.05);
-  text-decoration: underline;
 }
 
+/* Content sections (the <div> blocks such as #menu, #aboutus). */
 div {
-  height: 720px;
-  background-color: #1e1e1e;
+  height: 720px; /* each section fills most of the screen */
+  background-color: tomato; /* theme color: sections */
   border-radius: 1em;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  display: flex;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* soft shadow for depth */
+  display: flex; /* center the heading inside the section */
   align-items: center;
   justify-content: center;
   margin: 1em;
   transition: all 0.5s ease;
 }
 
+/* Section headings. */
 h1 {
   text-align: center;
   color: #e0e0e0;

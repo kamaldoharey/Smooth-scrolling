@@ -1,14 +1,21 @@
 <!DOCTYPE html>
+<!-- The page structure: a navigation list of links and four sections.
+     Each link's href points to a section's id (e.g. href="#aboutus"
+     scrolls to <div id="aboutus">). Smooth scrolling is turned on in
+     css/style.css with "scroll-behavior: smooth" on the html element. -->
 <html lang="en">
 	<head>
+		<!-- Character encoding and responsive viewport settings -->
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Smooth Scrolling</title>
+		<!-- Loads all the styles (colors, layout, smooth scrolling) -->
 		<link rel="stylesheet" href="css/style.css">
 	</head>
 
 	<body>
+		<!-- Navigation: each link jumps to the section whose id matches the href -->
 		<ul>
 			<li><a href="#menu"> Menu </a></li>
 			<li><a href="#aboutus"> About Us </a></li>
@@ -16,6 +23,7 @@
 			<li><a href="#gallery"> Gallery </a></li>
 		</ul>
 
+		<!-- Sections: the id values here are the targets of the links above -->
 		<div id="menu">
 			<h1>Menu</h1>
 		</div>
